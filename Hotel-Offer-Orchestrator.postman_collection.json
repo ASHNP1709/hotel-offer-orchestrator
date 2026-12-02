@@ -1,0 +1,66 @@
+
+{
+  "info": {
+    "name": "Hotel Offer Orchestrator",
+    "description": "API collection for testing the Hotel Offer Orchestrator assessment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/health"
+      }
+    },
+    {
+      "name": "Get Hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/hotels?city=delhi"
+      }
+    },
+    {
+      "name": "Filter Hotels - Minimum Price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/hotels?city=delhi&minPrice=11000"
+      }
+    },
+    {
+      "name": "Filter Hotels - Maximum Price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/hotels?city=delhi&maxPrice=12000"
+      }
+    },
+    {
+      "name": "Filter Hotels - Price Range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/api/hotels?city=delhi&minPrice=11000&maxPrice=15000"
+      }
+    },
+    {
+      "name": "Supplier A Hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/supplierA/hotels?city=delhi"
+      }
+    },
+    {
+      "name": "Supplier B Hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/supplierB/hotels?city=delhi"
+      }
+    }
+  ]
+}

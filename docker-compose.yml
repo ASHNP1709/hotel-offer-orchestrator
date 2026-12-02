@@ -1,0 +1,44 @@
+
+services:
+  # Temporal workflow server
+  temporal:
+    image: temporalio/temporal:latest
+    command: server start-dev --ip 0.0.0.0
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+
+  # Redis database
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # Express API
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      TEMPORAL_ADDRESS: temporal:7233
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - temporal
+      - redis
+
+  # Temporal Worker
+  worker:
+    build: .
+    command: node dist/worker.js
+    environment:
+      NODE_ENV: production
+      TEMPORAL_ADDRESS: temporal:7233
+      REDIS_URL: redis://redis:6379
+      SUPPLIER_A_URL: http://api:3000/supplierA/hotels
+      SUPPLIER_B_URL: http://api:3000/supplierB/hotels
+    depends_on:
+      - temporal
+      - redis
+      - api
